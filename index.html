@@ -37,6 +37,8 @@
   .chat{border-radius:14px;padding:12px;margin-top:10px;text-align:left;display:flex;flex-direction:column;gap:8px}.chat.light{background:#dfe9d4}.chat.dark{background:#17212b}
   .bubble{align-self:flex-end;max-width:92%;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:14px;line-height:22px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.light .bubble{background:#effdde;color:#1d2a1a}.dark .bubble{background:#2b5278;color:#fff}.bubble img{width:20px;height:20px;vertical-align:middle}.bubble.big{background:transparent!important;padding:0}.bubble.big img{width:76px;height:76px}.chat img[src=""]{visibility:hidden}
   .tg-steps{padding:0 25px 23px}.tg-steps h3{margin:0 0 12px;font-size:15px}.tg-steps ol{margin:0;padding-left:20px;font-size:13px;color:#4c5d76}.tg-steps li{margin-bottom:7px}.tg-steps code{background:#eef3fb;border-radius:6px;padding:1px 6px;font-size:12.5px;color:#25364d}.tg-steps .warn{margin-top:12px;font-size:12px;color:#8a5a14;background:#fff6e6;border:1px solid #f3dfb8;border-radius:10px;padding:9px 11px}
+  .tgs-download{width:100%;margin-top:10px;background:#0f1b2d;border-color:#0f1b2d;color:#fff}.tgs-download:hover:not(:disabled){background:#1d2c44!important}
+  .tgs-result{display:none;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left}.tgs-result.show{display:block}.tgs-result .row{display:flex;gap:12px;align-items:center}.tgs-svg{width:96px;height:96px;flex:none;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #e6ebf3}.tgs-svg svg{width:100%;height:100%;display:block}.tgs-result p{margin:0;font-size:12.5px;color:#4c5d76}.tgs-result b{color:#25364d}
   @media(max-width:790px){.shell{padding:20px 17px 45px}.nav{margin-bottom:29px}.workspace{grid-template-columns:1fr}.hero{margin-bottom:25px}.dropzone{min-height:360px}.right{display:grid;grid-template-columns:1fr 1fr;gap:13px}.preview-body{padding:20px 19px}.tips{padding:20px 17px}.panel-head{padding:18px 19px}.editor-inner{padding:0 17px 18px}}
   @media(max-width:520px){.hero h1{font-size:33px}.hero p{font-size:14px}.right{display:flex}.dropzone{min-height:330px}.editor-view{padding:14px}.crop-wrap{width:min(100%,340px)}.zoom{min-width:0;width:100%;flex-wrap:wrap}.zoom input{min-width:80px}.small-actions .btn{flex:1 1 auto}.button-row{flex-direction:column;align-items:center}.button-row .btn{min-width:205px}.nav .pill{font-size:10px;padding:6px 9px}}
 </style>
@@ -53,11 +55,13 @@
      </div>
      <div class="controls" id="controls"><div class="mode-line"><span class="lbl">Форма</span><div class="seg" id="modeSeg"><button type="button" data-mode="circle" class="on">● Круг</button><button type="button" data-mode="square">■ Квадрат</button></div></div><div class="control-line"><div class="zoom"><label for="zoomRange">Масштаб</label><button class="zoom-step" id="zoomOut" type="button" aria-label="Уменьшить изображение">−</button><input type="range" id="zoomRange" min="5" max="600" step="1" value="100" aria-label="Масштаб изображения"><button class="zoom-step" id="zoomIn" type="button" aria-label="Увеличить изображение">+</button><span id="zoomValue">100%</span></div><span class="hint">100% — фото целиком. Двигайте фото или используйте два пальца.</span></div><div class="control-line rotate-row"><div class="zoom"><label for="rotationRange">Поворот</label><button class="zoom-step" id="rotateLeft" type="button" aria-label="Повернуть влево на 1 градус" title="Повернуть влево на 1°">−1°</button><input type="range" id="rotationRange" min="-180" max="180" step="0.1" value="0" aria-label="Угол поворота изображения"><button class="zoom-step" id="rotateRight" type="button" aria-label="Повернуть вправо на 1 градус" title="Повернуть вправо на 1°">+1°</button><input class="angle-input" id="rotationInput" type="number" min="-180" max="180" step="0.1" value="0" aria-label="Угол поворота в градусах"></div><span class="hint">Поворот с точностью до 0,1°. Можно ввести угол вручную.</span></div><div class="small-actions"><button class="btn btn-preset" id="fit" type="button">⤢ Вместить целиком</button><button class="btn btn-preset" id="fill" type="button">▣ Заполнить</button><button class="btn" id="chooseAnother" type="button">＋ Другое фото</button><button class="btn" id="pasteAnother" type="button">▢ Из буфера</button><button class="btn" id="reset" type="button">↺ Сбросить</button></div><div class="opt-line circle-only"><span class="lbl">Обводка</span><div class="seg" id="ringSeg"><button type="button" data-ring="none">Нет</button><button type="button" data-ring="white" class="on">Белая</button><button type="button" data-ring="color">Цвет</button></div><input type="color" id="ringColor" value="#307aef" aria-label="Цвет обводки"></div><div class="opt-line"><label class="check"><input type="checkbox" id="enhance" checked> Улучшить для маленького размера</label><span class="hint">Чуть больше резкости, контраста и цвета, чтобы лицо читалось в чате.</span></div></div>
    </div></section>
-   <aside class="right"><section class="panel"><div class="panel-head"><h2>Предпросмотр</h2><span class="meta">В Telegram</span></div><div class="preview-body"><div class="emoji-box" id="emojiCircle"><img id="previewImg" alt="Готовый emoji 100×100"></div><p class="box-cap">Готовый PNG 100 × 100</p><div class="chat light"><div class="bubble">Привет! <img class="pv" src="" alt=""> как дела?</div><div class="bubble big"><img class="pv" src="" alt=""></div></div><div class="chat dark"><div class="bubble">Тёмная тема <img class="pv" src="" alt=""></div></div><div class="preview-dots"><span></span><span></span><span></span></div><button class="btn btn-primary download" id="download" disabled type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v4h16v-4"/></svg> Скачать PNG · Telegram 100×100</button><button class="btn hd-download" id="downloadHD" disabled type="button">Скачать HD PNG · 512×512</button><p class="quality-note">Для Telegram нужен только PNG 100 × 100. HD 512 × 512 — для других задач, как emoji его не загрузить.</p><div class="info"><span>Размер: <strong>100 × 100 px</strong></span><span>Формат: <strong>PNG</strong></span></div></div></section><section class="panel"><div class="tips"><h3>Как сделать emoji от А до Я</h3><div class="tip"><span class="tip-icon">1</span><div><b>Скачай фото</b>Например, фото профиля в Telegram: открой профиль → нажми на фото → ⋮ → Save to Gallery.</div></div><div class="tip"><span class="tip-icon">2</span><div><b>Настрой здесь</b>Загрузи фото, подвинь и увеличь лицо так, чтобы оно заполняло круг.</div></div><div class="tip"><span class="tip-icon">3</span><div><b>Скачай PNG 100 × 100</b>Круг, прозрачные углы и правильное уменьшение сайт сделает сам.</div></div></div><div class="tg-steps"><h3>4. Загрузи в Telegram</h3><ol><li>Открой бота <code>@Stickers</code> и отправь <code>/newemojipack</code></li><li>Выбери тип <b>Static emoji</b> и напиши название набора</li><li>Отправь PNG <b>как файл</b>: 📎 → File, не Gallery</li><li>Отправь обычный emoji, к которому он привязан, например 😎</li><li><code>/publish</code> → придумай короткое имя → бот даст ссылку <code>t.me/addemoji/…</code></li><li>Открой ссылку → Add. Ещё emoji в этот набор — командой <code>/addemoji</code></li></ol><div class="warn">Если отправить картинку через Gallery, Telegram сожмёт её, и emoji станет хуже. Пользоваться своими наборами emoji можно с Telegram Premium.</div></div></section></aside>
+   <aside class="right"><section class="panel"><div class="panel-head"><h2>Предпросмотр</h2><span class="meta">В Telegram</span></div><div class="preview-body"><div class="emoji-box" id="emojiCircle"><img id="previewImg" alt="Готовый emoji 100×100"></div><p class="box-cap">Готовый PNG 100 × 100</p><div class="chat light"><div class="bubble">Привет! <img class="pv" src="" alt=""> как дела?</div><div class="bubble big"><img class="pv" src="" alt=""></div></div><div class="chat dark"><div class="bubble">Тёмная тема <img class="pv" src="" alt=""></div></div><div class="preview-dots"><span></span><span></span><span></span></div><button class="btn btn-primary download" id="download" disabled type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v4h16v-4"/></svg> Скачать PNG · Telegram 100×100</button><button class="btn tgs-download" id="downloadTGS" disabled type="button">✦ Скачать TGS · вектор, всегда чёткий</button><div class="tgs-result" id="tgsResult"><div class="row"><div class="tgs-svg" id="tgsSvg"></div><p id="tgsInfo"></p></div></div><button class="btn hd-download" id="downloadHD" disabled type="button">Скачать HD PNG · 512×512</button><p class="quality-note"><b>PNG</b> — как фото, но крупно становится в квадратиках. <b>TGS</b> — превращается в рисунок с плоскими цветами, зато чёткий на любом размере. HD 512 × 512 — для других задач, как emoji его не загрузить.</p><div class="info"><span>Размер: <strong>100 × 100 px</strong></span><span>Формат: <strong>PNG</strong></span></div></div></section><section class="panel"><div class="tips"><h3>Как сделать emoji от А до Я</h3><div class="tip"><span class="tip-icon">1</span><div><b>Скачай фото</b>Например, фото профиля в Telegram: открой профиль → нажми на фото → ⋮ → Save to Gallery.</div></div><div class="tip"><span class="tip-icon">2</span><div><b>Настрой здесь</b>Загрузи фото, подвинь и увеличь лицо так, чтобы оно заполняло круг.</div></div><div class="tip"><span class="tip-icon">3</span><div><b>Скачай PNG или TGS</b>PNG сохраняет вид фото. TGS превращает картинку в рисунок, зато он чёткий на любом размере.</div></div></div><div class="tg-steps"><h3>4. Загрузи в Telegram</h3><ol><li>Открой бота <code>@Stickers</code> и отправь <code>/newemojipack</code></li><li>Выбери тип: для PNG — <b>Static emoji</b>, для TGS — <b>Animated emoji</b>. В одном наборе может быть только один тип</li><li>Напиши название набора <b>обычным текстом</b>. Файл отправляется только после названия</li><li>Отправь PNG или TGS <b>как файл</b>: 📎 → File, не Gallery</li><li>Отправь обычный emoji, к которому он привязан, например 😎</li><li><code>/publish</code> → <code>/skip</code> для иконки → придумай короткое имя латиницей → бот даст ссылку <code>t.me/addemoji/…</code></li><li>Открой ссылку → Add. Ещё emoji в этот набор — командой <code>/addemoji</code></li></ol><div class="warn">Если отправить картинку через Gallery, Telegram сожмёт её, и emoji станет хуже. Пользоваться своими наборами emoji можно с Telegram Premium.</div></div></section></aside>
  </main><div class="footer">Создано для <strong>Telegram emoji</strong> · Фотографии обрабатываются только в твоём браузере</div>
 </div>
 <input id="fileInput" type="file" accept="image/*" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="vendor/imagetracer_v1.2.6.js"></script>
+<script src="tgs-core.js"></script>
 <script>
 (()=>{
  "use strict";
@@ -118,7 +122,7 @@
  }
  // Telegram shows a 100px emoji larger on modern screens, so quality comes from the order of steps:
  // paint big → cut circle and ring at the big size (smooth edge) → one careful downsample → small-size sharpen.
- function exportCanvas(size){
+ function exportCanvas(size,noEnhance){
    const M=size<=128?1000:Math.max(1024,size*2);
    const master=document.createElement('canvas');master.width=M;master.height=M;
    const m=master.getContext('2d');paint(m,M);
@@ -133,7 +137,7 @@
    }
    const result=document.createElement('canvas');result.width=size;result.height=size;
    downsample(master,result.getContext('2d'),size);
-   if(enhanceOn)enhance(result);
+   if(enhanceOn&&!noEnhance)enhance(result);
    return result;
  }
  // Light unsharp mask + a little contrast and saturation. Only opaque neighbours are used,
@@ -209,7 +213,7 @@
   if(!file)return;
   if(!file.type.startsWith('image/')){toast('Выбери изображение PNG, JPEG, WebP или другое поддерживаемое фото.');return}
   const url=URL.createObjectURL(file), next=new Image();
-  next.onload=()=>{clearImageUrl();objectUrl=url;img=next;activePointers.clear();panel.classList.add('has-image');circle.classList.add('ready');$('stateLabel').textContent=img.naturalWidth+' × '+img.naturalHeight+' px';$('download').disabled=false;$('downloadHD').disabled=false;zoom=1;reset();if(mode==='circle'){fill();toast('Подвинь и увеличь фото так, чтобы лицо заполняло круг.')}else toast('Фото полностью помещено в квадрат. Можно уменьшать, увеличивать и двигать.');};
+  next.onload=()=>{clearImageUrl();objectUrl=url;img=next;activePointers.clear();panel.classList.add('has-image');circle.classList.add('ready');$('stateLabel').textContent=img.naturalWidth+' × '+img.naturalHeight+' px';$('download').disabled=false;$('downloadHD').disabled=false;$('downloadTGS').disabled=false;$('tgsResult').classList.remove('show');zoom=1;reset();if(mode==='circle'){fill();toast('Подвинь и увеличь фото так, чтобы лицо заполняло круг.')}else toast('Фото полностью помещено в квадрат. Можно уменьшать, увеличивать и двигать.');};
   next.onerror=()=>{URL.revokeObjectURL(url);toast('Не удалось открыть изображение. Попробуй PNG, JPEG или WebP.')};
   next.src=url;
  }
@@ -279,6 +283,32 @@
    },'image/png');
  }
  $('download').addEventListener('click',()=>saveImage(100));
+ // TGS: the same frame (circle, ring) at 512 px is traced into vector shapes.
+ async function saveTgs(){
+   if(!img)return;
+   const btn=$('downloadTGS'),label=btn.textContent;
+   if(!window.TGSCore||!window.ImageTracer||!window.CompressionStream){toast('Этот браузер не умеет делать TGS. Открой сайт в свежем Chrome, Edge, Firefox или Safari.');return}
+   btn.disabled=true;btn.textContent='Готовлю TGS…';
+   await new Promise(r=>setTimeout(r,30));
+   try{
+     const c=exportCanvas(512,true),imgd=c.getContext('2d').getImageData(0,0,512,512);
+     const res=await TGSCore.makeTgs(imgd,ImageTracer);
+     $('tgsSvg').innerHTML=res.svg;
+     const kb=(res.size/1024).toFixed(1);
+     const level={high:'высокая',high0:'высокая',mid:'средняя',low:'низкая',lower:'низкая',lowest:'минимальная'}[res.preset];
+     if(!res.fits){
+       $('tgsInfo').innerHTML=`<b>Не получилось уложиться в 64 KB</b> (${kb} KB). На картинке слишком много мелких деталей. Попробуй увеличить главный объект или выбрать картинку попроще.`;
+       $('tgsResult').classList.add('show');toast('Слишком много деталей для TGS.');return;
+     }
+     $('tgsInfo').innerHTML=`<b>TGS готов: ${kb} KB</b> из 64 KB. Детализация ${level}. Так он будет выглядеть в Telegram на любом размере. Загружай как <b>Animated emoji</b>.`;
+     $('tgsResult').classList.add('show');
+     const url=URL.createObjectURL(new Blob([res.bytes],{type:'application/x-tgsticker'})),a=document.createElement('a');
+     a.href=url;a.download='telegram-emoji.tgs';document.body.append(a);a.click();a.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),10000);toast(`TGS создан, ${kb} KB`);
+   }catch(e){console.error(e);toast('Ошибка при создании TGS.')}
+   finally{btn.disabled=false;btn.textContent=label}
+ }
+ $('downloadTGS').addEventListener('click',saveTgs);
  $('downloadHD').addEventListener('click',()=>saveImage(512));
  window.addEventListener('beforeunload',clearImageUrl);
 })();
